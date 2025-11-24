@@ -5,7 +5,7 @@ export default async function UserProfile({params}:any){
             <h1>Profile</h1>
             <hr />
             <p className="text-4xl">Profile Page
-                <span className="bg-amber-500 rounded-lg text-black p-2 ml-2">{params.id}</span></p>
+                <span className="bg-amber-500 rounded-lg text-black p-2 ml-2">{await params.id}</span></p>
         </div>
     )
 }

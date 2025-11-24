@@ -70,6 +70,7 @@ export default function LoginPage(){
              focus:border-gray-600">Login</button>
 
             <Link href="/signup">Visit Signup Page</Link>
+            <Link href='/forgotpassword'>Forgot Password</Link>
         </div>
     )
 }
