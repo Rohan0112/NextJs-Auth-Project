@@ -1,36 +1,170 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# **Next.js Authentication System (JWT + MongoDB + TypeScript)**
 
-## Getting Started
+A secure, full-stack authentication system built with **Next.js 13+**, **TypeScript**, **JWT**, and **MongoDB**.
+This project implements signup, login, token generation, refresh tokens, and protected API routes with a clean and modular architecture.
 
-First, run the development server:
+---
+
+## 🚀 **Features**
+
+* 🔐 **User Authentication** (Signup & Login)
+* 🔑 **JWT-based Access & Refresh Tokens**
+* 🔄 **Token Refresh Flow**
+* 🛡️ **Protected API Routes**
+* 📦 **MongoDB User Storage (via Mongoose)**
+* 🧩 **TypeScript for type-safe development**
+* 📁 Clean folder structure using `src/`
+* 🌱 Environment-based configuration
+
+---
+
+## 🛠️ **Tech Stack**
+
+* **Next.js 13+**
+* **React**
+* **TypeScript**
+* **MongoDB / Mongoose**
+* **JSON Web Tokens (JWT)**
+* **bcrypt** for hashing passwords
+
+---
+
+## 📂 **Project Structure**
+
+```
+src/
+ ├── app/
+ │    ├── api/
+ │    │    ├── auth/
+ │    │    │     ├── signup/route.ts
+ │    │    │     ├── login/route.ts
+ │    │    │     └── refresh/route.ts
+ │    ├── (pages)...
+ │
+ ├── lib/
+ │    ├── db.ts
+ │    ├── auth.ts
+ │    └── utils.ts
+ │
+ ├── models/
+ │    └── User.ts
+ │
+ ├── middleware.ts
+```
+
+---
+
+## 🔧 **Environment Variables**
+
+Create a `.env.local` file and add:
+
+```
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_access_token_secret
+JWT_REFRESH_SECRET=your_refresh_token_secret
+```
+
+---
+
+## ▶️ **Getting Started**
+
+### **1. Clone the repository**
+
+```bash
+git clone https://github.com/Rohan0112/NextJs-Auth-Project
+cd NextJs-Auth-Project
+```
+
+### **2. Install dependencies**
+
+```bash
+npm install
+```
+
+### **3. Run the development server**
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🔐 **Authentication Flow**
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### **Signup**
 
-## Learn More
+* User provides email + password
+* Password is hashed using **bcrypt**
+* User stored in MongoDB
 
-To learn more about Next.js, take a look at the following resources:
+### **Login**
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+* Validate credentials
+* Generate **Access Token** + **Refresh Token**
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### **Access Token**
 
-## Deploy on Vercel
+* Short-lived
+* Used for API calls
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### **Refresh Token**
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+* Long-lived
+* Generates new access tokens when expired
+
+### **Protected Routes**
+
+* Middleware validates the access token
+* If invalid → returns 401
+* If expired → client uses refresh token
+
+---
+
+## 📦 **API Endpoints**
+
+| Method | Endpoint            | Description                  |
+| ------ | ------------------- | ---------------------------- |
+| POST   | `/api/auth/signup`  | Register a new user          |
+| POST   | `/api/auth/login`   | Login & receive tokens       |
+| POST   | `/api/auth/refresh` | Refresh expired access token |
+| GET    | `/api/protected`    | Example of a protected route |
+
+---
+
+## 🧪 **Example Protected API Route**
+
+```ts
+export async function GET(req: Request) {
+  const user = await verifyAccessToken(req);
+
+  if (!user) {
+    return new Response("Unauthorized", { status: 401 });
+  }
+
+  return new Response(JSON.stringify({ message: "Protected Data" }));
+}
+```
+
+---
+
+## 🧱 **Security Features**
+
+* Password hashing
+* Token expiration handling
+* Protected route middleware
+* Refresh token rotation
+* Secure JWT signing with secrets
+
+---
+
+## 🤝 **Contributing**
+
+Feel free to open issues or submit PRs to improve the project.
+
+---
+
+## 📄 **License**
+
+---
+
+If you want, I can also create a **README for your Project Management Tool backend**, or a **premium-looking GitHub banner + badges** to make your repo stand out.
